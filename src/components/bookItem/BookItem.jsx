@@ -1,4 +1,5 @@
 import { Badge, Card } from "react-bootstrap";
+import { useState } from "react";
 import classNames from "classnames";
 import { decidePlural } from "./BookItem.helpers";
 import styles from "./BookItem.module.css";
@@ -11,6 +12,17 @@ const BookItem = ({
     imageUrl,
     available
 }) => {
+
+
+    const  [availableBook, setAvailableBook] = useState(available);
+
+    const toggleAvailable = () => {
+        setAvailableBook((availableBook) => !availableBook)
+        }
+
+    
+
+
     return <Card className={classNames(
         "mx-3 mb-4",
         styles.card,
@@ -27,7 +39,7 @@ const BookItem = ({
             />
         </div>
         <Card.Body>
-            {available ? (
+            {availableBook ? (
                 <Badge bg="success" className={styles.badge}>
                     Disponible
                 </Badge>
@@ -44,6 +56,15 @@ const BookItem = ({
             <p className={styles.pageCount}>
                 {pageCount} página{decidePlural(pageCount)}
             </p>
+
+
+            <div classname={styles.buttonsChangeAvailable}>
+            <button onClick={toggleAvailable}>
+                {availableBook ? "Marcar como no disponible" : "Marcar como disponible"}
+            </button>
+            </div>
+
+
         </Card.Body>
     </Card>
 }
